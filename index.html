@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ballcat Dashboard</title>
+
+<style>
+html, body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnA2OlcLFmdr9XOR6auWlEGxqbPBc9icddzDfq1EB2gw&s=10");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(60%);
+  z-index: -1;
+}
+
+h1 {
+  text-align: center;
+  margin: 30px 0;
+}
+
+h1 img {
+  width: 300px;
+  max-width: 90%;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  background: rgba(0,0,0,0.55);
+  padding: 25px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.15);
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+  min-width: 220px;
+
+  /* VISIBILIDAD GARANTIZADA */
+  opacity: 1;
+
+  /* ANIMACIÓN GD */
+  animation: dropIn 0.6s ease;
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.06);
+  box-shadow: 0 0 15px rgba(0,255,255,0.5);
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+.nav-btn img {
+  width: 34px;
+  height: 34px;
+}
+
+.nav-btn span {
+  font-size: 15px;
+  flex: 1;
+}
+
+.desc {
+  font-size: 12px;
+  color: #bdefff;
+  display: none;
+}
+
+.nav-btn.active .desc {
+  display: block;
+}
+
+@keyframes dropIn {
+  0% {
+    transform: translateY(-35px) scale(0.9);
+  }
+  70% {
+    transform: translateY(6px) scale(1.05);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>
+  <img src="https://i.imgur.com/lLIvIqb.png" alt="Ballcat Logo">
+</h1>
+
+<nav>
+  <ul>
+    <li class="nav-btn" data-link="accounts.html">
+      <img src="https://cdn.discordapp.com/emojis/1287811579991163012.png?v=1 ">
+      <span>Accounts</span>
+      <div class="desc">Muestra las cuentas de los jugadores</div>
+    </li>
+
+    <li class="nav-btn" data-link="levels.html">
+      <img src="https://cdn.discordapp.com/emojis/364096635019722764.png?v=1 ">
+      <span>Levels</span>
+      <div class="desc">Muestra los niveles creados</div>
+    </li>
+
+    <li class="nav-btn" data-link="mappacks.html">
+      <img src="https://cdn.discordapp.com/emojis/997411655791165470.png?v=1">
+      <span>Map Packs</span>
+      <div class="desc">Muestra los map packs</div>
+    </li>
+
+    <li class="nav-btn" data-link="gauntlets.html">
+      <img src="https://cdn.discordapp.com/emojis/1229396204559925360.png?v=1"">
+      <span>Gauntlets</span>
+      <div class="desc">Muestra los gauntlets</div>
+    </li>
+
+    <li class="nav-btn" data-link="lists.html">
+      <img src="https://cdn.discordapp.com/emojis/1228201227452678195.png?v=1">
+      <span>Lists</span>
+      <div class="desc">Muestra todas las listas de niveles</div>
+    </li>
+
+    <li class="nav-btn" data-link="songs.html">
+      <img src="https://cdn.discordapp.com/emojis/464061601415168010.png?v=1 ">
+      <span>Songs</span>
+      <div class="desc">Muestra las canciones subidas al servidor</div>
+    </li>
+
+    <li class="nav-btn" data-link="sfx.html">
+      <img src="https://cdn.discordapp.com/emojis/1432628640088326204.png?v=1 ">
+      <span>SFXs</span>
+      <div class="desc">Muestra los sfx subidos al servidor</div>
+    </li>
+
+    <li class="nav-btn" data-link="daily.html">
+      <img src="https://cdn.discordapp.com/emojis/1147730845914898493.png?v=1 ">
+      <span>Daily Levels</span>
+      <div class="desc">Muestra el nivel diario</div>
+    </li>
+
+    <li class="nav-btn" data-link="leaderboards.html">
+      <img src="https://cdn.discordapp.com/emojis/1392206547194613893.png?v=1 ">
+      <span>Leaderboards</span>
+      <div class="desc">Muestra las tablas de clasificación</div>
+    </li>
+
+    <li class="nav-btn" data-link="login.html">
+      <img src="https://cdn.discordapp.com/emojis/1436311011656466553.gif?v=1 ">
+      <span>Login</span>
+      <div class="desc">Para iniciar sesión</div>
+    </li>
+
+    <li class="nav-btn" data-link="register.html">
+      <img src="https://cdn.discordapp.com/emojis/1119134938025951332.png?v=1 ">
+      <span>Register</span>
+      <div class="desc">Para registrarte</div>
+    </li>
+  </ul>
+</nav>
+
+<script>
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.dataset.clicked = "false";
+
+  btn.addEventListener("click", () => {
+    if (btn.dataset.clicked === "false") {
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.remove("active");
+        b.dataset.clicked = "false";
+      });
+
+      btn.classList.add("active");
+      btn.dataset.clicked = "true";
+
+    } else {
+      window.location.href = btn.dataset.link;
+    }
+  });
+});
+</script>
+
+</body>
+<style>html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVYDfefIwCL78cSfhWJIGkIfrEQV-kcXb0axOUDIwW8Q&s=10");
+      background-position: center top;
+      background-size: auto 100%;
+      filter: saturate(60%);
+      z-index: -1;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    h1 img {
+      width: 300px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav li {
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      margin: 8px 0;
+      padding: 14px;
+      cursor: pointer;
+      min-width: 220px;
+    }
+
+    .btn-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-content img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .desc {
+      display: none;
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 6px;
+      padding-left: 48px;
+    }html{
+ color:darkviolet;
+ font-size:25px;
+ font-weight:600;
+}</style><script>function handleClick(el, link) {
+  if (!el.classList.contains("opened")) {
+    document.querySelectorAll(".desc").forEach(d => d.style.display = "none");
+    document.querySelectorAll("li").forEach(l => l.classList.remove("opened"));
+
+    el.querySelector(".desc").style.display = "block";
+    el.classList.add("opened");
+  } else {
+    if (link) {
+      window.location.href = link;
+    }
+  }
+}/*Here write your javascript code*/</script></html>
